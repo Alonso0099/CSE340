@@ -125,3 +125,26 @@ CREATE TABLE users (
     role_id INTEGER REFERENCES roles(role_id),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+-- Insert a test user
+INSERT INTO users (name, email, password_hash, role_id) 
+VALUES ('testuser', 'test@example.com', 'placeholder_hash', 1);
+
+
+UPDATE users
+SET role_id = (SELECT role_id FROM roles WHERE role_name = 'admin')
+WHERE email = 'admin@example.com';
+
+-- ========================================
+-- Project-Volunteer Junction Table (many-to-many)
+-- Tracks which users volunteer for which projects
+-- ========================================
+CREATE TABLE project_volunteer (
+    user_id    INTEGER NOT NULL,
+    project_id INTEGER NOT NULL,
+    PRIMARY KEY (user_id, project_id),
+    CONSTRAINT fk_project_volunteer_user
+        FOREIGN KEY (user_id) REFERENCES users (user_id) ON DELETE CASCADE,
+    CONSTRAINT fk_project_volunteer_project
+        FOREIGN KEY (project_id) REFERENCES project (project_id) ON DELETE CASCADE
+);
