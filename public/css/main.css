@@ -359,6 +359,38 @@ td {
     white-space: nowrap;
 }
 
+/* Volunteer feature */
+.volunteer-box {
+    margin: 1.5rem 0;
+}
+
+.volunteer-status {
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+.volunteer-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+}
+
+.volunteer-list form {
+    margin-top: 0.75rem;
+}
+
+form button[type="submit"].btn-remove {
+    background-color: transparent;
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary);
+}
+
+form button[type="submit"].btn-remove:hover {
+    background-color: var(--color-primary);
+    color: #ffffff;
+}
+
 /* Larger screens (tablet and desktop) */
 @media (min-width: 768px) {
     .header-content {

@@ -4,6 +4,7 @@ import { getCategoriesByProjectId } from '../models/categories.js';
 import { createProject, updateProject } from '../models/projects.js';
 import { getAllOrganizations } from '../models/organizations.js';
 import { body, validationResult } from 'express-validator';
+import { isUserVolunteering } from '../models/volunteers.js';
 
 const NUMBER_OF_UPCOMING_PROJECTS = 5;
 // Define any controller functions
@@ -22,10 +23,17 @@ const showProjectDetailsPage = async (req, res, next) => {
         err.status = 404;
         return next(err);
     }
+    
 
     const categories = await getCategoriesByProjectId(projectId);
+    // Only check volunteer status when someone is logged in
+    let isVolunteering = false;
+    if (req.session.user) {
+        isVolunteering = await isUserVolunteering(req.session.user.user_id, projectId);
+    }
+
     const title = 'Service Project Details';
-    res.render('project', { title, project, categories });
+    res.render('project', { title, project, categories, isVolunteering });
 };
 
 const showNewProjectForm = async (req, res) => {
