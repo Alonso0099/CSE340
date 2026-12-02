@@ -126,14 +126,14 @@ CREATE TABLE users (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Insert a test user
-INSERT INTO users (name, email, password_hash, role_id) 
-VALUES ('testuser', 'test@example.com', 'placeholder_hash', 1);
-
-
-UPDATE users
-SET role_id = (SELECT role_id FROM roles WHERE role_name = 'admin')
-WHERE email = 'admin@example.com';
+-- ========================================
+-- Creating an admin (manual step, run once):
+-- 1. Register a user through the app (/register)
+-- 2. Then run:
+-- UPDATE users
+-- SET role_id = (SELECT role_id FROM roles WHERE role_name = 'admin')
+-- WHERE email = 'admin@example.com';
+-- ========================================
 
 -- ========================================
 -- Project-Volunteer Junction Table (many-to-many)
