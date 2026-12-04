@@ -3,7 +3,7 @@
 <main>
     <h1><%= title %></h1>
 
-    <h2>Dashboard</h2>
+    <h2>Account Info</h2>
     <p>Name: <%= name %></p>
     <p>Username: <%= email %></p>
     <% if (user && user.role_name === 'admin') { %>
@@ -27,7 +27,7 @@
     <% } else { %>
         <p>You haven't volunteered for any projects yet. <a href="/projects">Browse projects</a></p>
     <% } %>
-    
+
 </main>
 
 <%- include('partials/footer') %>

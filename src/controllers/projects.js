@@ -16,6 +16,12 @@ const showProjectsPage = async (req, res) => {
 
 const showProjectDetailsPage = async (req, res, next) => {
     const projectId = req.params.id;
+    // Non-numeric ids can't exist, so treat them as Not Found
+    if (!/^\d+$/.test(projectId)) {
+        const err = new Error('Project Not Found');
+        err.status = 404;
+        return next(err);
+    }
     const project = await getProjectDetails(projectId);
 
     if (!project) {
