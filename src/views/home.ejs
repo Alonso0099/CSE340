@@ -8,9 +8,14 @@
 
     <img class="main-logo" src="/images/cse340-service-network.png" alt="CSE 340 Service Network Logo">
     
-    <% if (isLoggedIn) { %>
-    <p><a href="/dashboard">My Dashboard</a></p>
-    <% } %>
+    <div class="hero-actions">
+        <a class="btn" href="/projects">Find a Project</a>
+        <% if (isLoggedIn) { %>
+            <a class="btn btn-outline" href="/dashboard">My Dashboard</a>
+        <% } else { %>
+            <a class="btn btn-outline" href="/register">Sign Up to Volunteer</a>
+        <% } %>
+    </div>
 </main>
 
 <%- include('partials/footer') %>
