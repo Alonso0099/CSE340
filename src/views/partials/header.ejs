@@ -14,17 +14,19 @@
         <div class="header-content">
             <a class="site-name" href="/">CSE 340 Service Network</a>
             <nav>
-                <ul>
+                <ul class="main-nav">
                     <li><a href="/" class="<%= currentPath === '/' ? 'active' : '' %>">Home</a></li>
                     <li><a href="/organizations" class="<%= currentPath.includes('organization') ? 'active' : '' %>">Organizations</a></li>
                     <li><a href="/projects" class="<%= currentPath.includes('project') ? 'active' : '' %>">Projects</a></li>
                     <li><a href="/categories" class="<%= currentPath.includes('categor') ? 'active' : '' %>">Categories</a></li>
+                </ul>
+                <ul class="account-nav">
                     <% if (isLoggedIn) { %>
                         <li><a href="/dashboard" class="<%= currentPath === '/dashboard' ? 'active' : '' %>">Dashboard</a></li>
                         <li><a href="/logout">Logout</a></li>
                     <% } else { %>
-                        <li><a href="/register" class="<%= currentPath === '/register' ? 'active' : '' %>">Register</a></li>
                         <li><a href="/login" class="<%= currentPath === '/login' ? 'active' : '' %>">Login</a></li>
+                        <li><a href="/register" class="nav-cta">Register</a></li>
                     <% } %>
                 </ul>
             </nav>
