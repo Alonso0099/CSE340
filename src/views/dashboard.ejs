@@ -26,10 +26,10 @@
     <% if (volunteerProjects.length > 0) { %>
             <ul class="volunteer-list card-grid">
             <% volunteerProjects.forEach(project => { %>
-                <li class="card">
+                    <li class="card project-card">
                     <h3><a href="/project/<%= project.project_id %>"><%= project.title %></a></h3>
-                    <p><%= project.organization_name %> &middot; <%= project.location %></p>
-                    <p><%= project.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %></p>
+                    <p class="project-date"><%= project.date.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }) %></p>
+                    <p class="project-location"><%= project.organization_name %> &middot; <%= project.location %></p>
                     <form action="/project/<%= project.project_id %>/unvolunteer" method="POST">
                         <button type="submit" class="btn-remove">Remove</button>
                     </form>
