@@ -20,7 +20,7 @@
         <p>No service projects for this organization yet.</p>
     <% } %>
     <% if (user && user.role_name === 'admin') { %>
-    <p><a href="/edit-organization/<%= organizationDetails.organization_id %>">Edit Organization</a></p>
+        <div class="admin-actions"><a class="btn btn-outline btn-small" href="/edit-organization/<%= organizationDetails.organization_id %>">Edit Organization</a></div>
     <% } %>
 </main>
 

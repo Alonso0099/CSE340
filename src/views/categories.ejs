@@ -8,7 +8,7 @@
         <% }); %>
     </ul>
     <% if (user && user.role_name === 'admin') { %>
-    <p><a href="/new-category">Add a New Category</a></p>
+        <div class="admin-actions"><a class="btn btn-small" href="/new-category">+ Add New Category</a></div>
     <% } %>
 </main>
 
