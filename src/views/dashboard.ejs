@@ -3,16 +3,28 @@
 <main>
     <h1><%= title %></h1>
 
-    <h2>Account Info</h2>
-    <p>Name: <%= name %></p>
-    <p>Username: <%= email %></p>
-    <% if (user && user.role_name === 'admin') { %>
-    <p><a href="/users">View All Users</a></p>
-    <% } %>
+    <section class="card account-card">
+        <h2>Account Info</h2>
+        <dl class="account-details">
+            <dt>Name</dt>
+            <dd><%= name %></dd>
+            <dt>Email</dt>
+            <dd><%= email %></dd>
+            <dt>Role</dt>
+            <dd><span class="role-badge"><%= user.role_name %></span></dd>
+            <% if (memberSince) { %>
+            <dt>Member since</dt>
+            <dd><%= memberSince.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %></dd>
+            <% } %>
+        </dl>
+        <% if (user.role_name === 'admin') { %>
+        <a class="btn btn-outline btn-small" href="/users">View All Users</a>
+        <% } %>
+    </section>
 
     <h2>My Volunteer Projects</h2>
     <% if (volunteerProjects.length > 0) { %>
-        <ul class="volunteer-list">
+            <ul class="volunteer-list card-grid">
             <% volunteerProjects.forEach(project => { %>
                 <li class="card">
                     <h3><a href="/project/<%= project.project_id %>"><%= project.title %></a></h3>

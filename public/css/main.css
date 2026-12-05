@@ -490,6 +490,43 @@ nav a.nav-cta:hover {
     color: #ffffff;
 }
 
+/* Dashboard account card */
+.account-card {
+    margin-bottom: 2rem;
+}
+
+.account-details {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.5rem 1.5rem;
+    margin: 1rem 0 1.25rem;
+}
+
+.account-details dt {
+    font-weight: 600;
+    color: var(--color-text-light);
+}
+
+.account-details dd {
+    margin: 0;
+}
+
+.role-badge {
+    display: inline-block;
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    background-color: var(--color-accent);
+    color: var(--color-primary-dark);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.btn-small {
+    padding: 0.4rem 1rem;
+    font-size: 0.9rem;
+}
+
 /* Larger screens (tablet and desktop) */
 @media (min-width: 768px) {
     .header-content {
