@@ -98,7 +98,8 @@ const showDashboard = async (req, res) => {
         title: 'Dashboard',
         name: user.name,
         email: user.email,
-        volunteerProjects
+        volunteerProjects,
+        memberSince: user.created_at ? new Date(user.created_at) : null
     });
 };
 
